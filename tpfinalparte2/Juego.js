@@ -6,9 +6,14 @@ class Juego {
     this.crearJugador();
     this.contadorDeVidas = new ContadorVidas();
     this.contadorDeVueltas = new ContadorVueltas();
+    this.dibujarBoton();
+    this.creditos = new Creditos();
+    this.mostrarCreditos = false;
   }
   dibujar() {
-    if (this.jugador.vida == 0) {
+    if (this.mostrarCreditos == true) {
+      this.creditos.dibujar();
+    } else if (this.jugador.vida == 0) {
       this.derrota();
     } else if (this.contadorDeVueltas.vueltas >= 5) {
       this.victoria();
@@ -31,24 +36,34 @@ class Juego {
     }
   }
   crearGuardias() {
-    this.guardias = [];
-    for (let i=0; i<4; i++) {
-      let guardia = new Guardia();
-      let hayEspacio = false;
-      while (hayEspacio == false) {
-        hayEspacio = true;
-        for (let j=0; j<this.guardias.length; j++) {
-          if (abs(guardia.posX - this.guardias[j].posX) < 100) {
-            hayEspacio = false;
-          }
-        }
-        if (hayEspacio == false) {
-          guardia = new Guardia();
+  this.guardias = [];
+
+  for (let i=0; i<4; i++) {
+    let guardia = new Guardia();
+    let hayEspacio = false;
+    let intentos = 0;
+
+    while (hayEspacio == false && intentos < 100) {
+      hayEspacio = true;
+
+      for (let j=0; j<this.guardias.length; j++) {
+        if (abs(guardia.posX - this.guardias[j].posX) < 100) {
+          hayEspacio = false;
         }
       }
-      this.guardias[i] = guardia;
+
+      if (hayEspacio == false) {
+        guardia = new Guardia();
+      }
+
+      intentos++;
+    }
+
+    if (hayEspacio == true) {
+      this.guardias.push(guardia);
     }
   }
+}
   crearJugador() {
     this.jugador = new Jugador();
   }
@@ -74,12 +89,26 @@ class Juego {
       }
     }
   }
+  dibujarBoton() {
+    fill(255);
+    rect(300, 250, 200, 50);
+    fill(0);
+    textSize(20);
+    textAlign(CENTER, CENTER);
+    text("reiniciar?", 400, 275);
+    fill(255);
+    rect(300, 310, 200, 50);
+    fill(0);
+    text("creditos", 400, 335);
+    textAlign(LEFT, BASELINE);
+  }
   victoria() {
     background(0);
     fill(255);
     textSize(40);
     textAlign(CENTER, CENTER);
     text("GANASTE!", width/2, height/2);
+    this.dibujarBoton();
   }
   derrota() {
     background(0);
@@ -87,5 +116,6 @@ class Juego {
     textSize(40);
     textAlign(CENTER, CENTER);
     text("PERDISTE!", width/2, height/2);
+    this.dibujarBoton();
   }
 }
