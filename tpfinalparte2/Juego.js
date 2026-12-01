@@ -9,6 +9,7 @@ class Juego {
     this.dibujarBoton();
     this.creditos = new Creditos();
     this.mostrarCreditos = false;
+    this.dibujarBotonMenu();
   }
   dibujar() {
     if (this.mostrarCreditos == true) {
@@ -77,6 +78,7 @@ class Juego {
       this.jugador.posY + 40 > guardia.posY) {
         this.jugador.vida -= 1;
         guardia.colisiono = true;
+        guardia.posY = -100;
       }
     }
   }
@@ -118,4 +120,5 @@ class Juego {
     text("PERDISTE!", width/2, height/2);
     this.dibujarBoton();
   }
+  dibujarBotonMenu() {
 }

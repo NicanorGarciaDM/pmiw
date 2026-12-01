@@ -1,5 +1,3 @@
-// explicación del codigo: https://youtu.be/aNtCeOXYqm0
-
 let juego;
 let spriteJugador;
 let spriteGuardia;
