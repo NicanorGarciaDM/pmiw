@@ -15,7 +15,7 @@ class Juego {
     this.mostrarCreditos = false;
     this.dibujarBotonMenu();
   }
-  draw() {
+  pantallas() {
     image(fondo, 0, 0, width, height);
     if (this.pantalla == "instrucciones") {
       this.instrucciones.dibujar();
@@ -24,6 +24,19 @@ class Juego {
     }
   }
   mousePressed() {
+    if (this.mostrarCreditos == true) {
+      if (mouseX >= 300 && mouseX <= 500 && mouseY >= 345 && mouseY <= 385) {
+        this.reiniciar();
+        this.pantalla = "instrucciones";
+      }
+      return;
+    }
+    if (this.pantalla == "instrucciones") {
+      if (mouseX >= 300 && mouseX <= 500 && mouseY >= 315 && mouseY <= 365) {
+        this.pantalla = "juego";
+    }
+    return;
+  }
     if (this.jugador.vida <= 0 || this.contadorDeVueltas.vueltas >= 5) {
       if (mouseX > 300 && mouseX < 500 && mouseY > 250 && mouseY < 300) {
         this.reiniciar();
@@ -32,14 +45,10 @@ class Juego {
       }
     }
   }
-  keyPressed() {
-    if (this.pantalla == "instrucciones" && keyCode == ENTER) {
-      this.pantalla = "juego";
-    }
-  }
   dibujar() {
     if (this.mostrarCreditos == true) {
       this.creditos.dibujar();
+      this.dibujarBotonMenu();
     } else if (this.jugador.vida == 0) {
       this.derrota();
     } else if (this.contadorDeVueltas.vueltas >= 5) {
@@ -63,34 +72,13 @@ class Juego {
     }
   }
   crearGuardias() {
-  this.guardias = [];
-
-  for (let i=0; i<4; i++) {
-    let guardia = new Guardia();
-    let hayEspacio = false;
-    let intentos = 0;
-
-    while (hayEspacio == false && intentos < 100) {
-      hayEspacio = true;
-
-      for (let j=0; j<this.guardias.length; j++) {
-        if (abs(guardia.posX - this.guardias[j].posX) < 100) {
-          hayEspacio = false;
-        }
-      }
-
-      if (hayEspacio == false) {
-        guardia = new Guardia();
-      }
-
-      intentos++;
-    }
-
-    if (hayEspacio == true) {
+    this.guardias = [];
+    for (let i = 0; i < 4; i++) {
+      let guardia = new Guardia();
+      guardia.posX = 150 + i * 140 + random(0, 30);
       this.guardias.push(guardia);
     }
   }
-}
   crearJugador() {
     this.jugador = new Jugador();
   }
@@ -131,7 +119,7 @@ class Juego {
     textAlign(LEFT, BASELINE);
   }
   victoria() {
-    background(0);
+    image(fondoVictoria, 0, 0, width, height);
     fill(255);
     textSize(40);
     textAlign(CENTER, CENTER);
@@ -139,7 +127,7 @@ class Juego {
     this.dibujarBoton();
   }
   derrota() {
-    background(0);
+    image(fondoDerrota, 0, 0, width, height);
     fill(255);
     textSize(40);
     textAlign(CENTER, CENTER);
@@ -147,5 +135,13 @@ class Juego {
     this.dibujarBoton();
   }
   dibujarBotonMenu() {
+    push();
+    fill(255);
+    rect(300, 345, 200, 40);
+    fill(0);
+    textSize(20);
+    textAlign(CENTER, CENTER);
+    text("volver", 400, 365);
+    pop();
   }
 }

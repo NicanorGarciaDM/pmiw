@@ -4,8 +4,8 @@ class Instrucciones {
     this.colorete;
   }
   dibujar() {
-    background(0);
-    fill(255);
+    image(fondoNoJuego, 0, 0, width, height)
+    fill(0);
     textAlign(CENTER, CENTER);
     textSize(35);
     text("INSTRUCCIONES", 400, 80);
@@ -15,7 +15,11 @@ class Instrucciones {
     text("Flecha ABAJO: bajar", 400, 230);
     text("Completa 5 vueltas para ganar", 400, 270);
     textSize(24);
-    text("Presiona la tecla ENTER para empezar!", 400, 340);
+    fill(255);
+    rect(300, 315, 200, 50);
+    fill(0);
+    textSize(24);
+    text("jugar", 400, 340);
     textAlign(LEFT, BASELINE);
   }
 }

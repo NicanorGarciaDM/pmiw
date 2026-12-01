@@ -7,6 +7,9 @@ function preload() {
   spriteJugador = loadImage("assets/jugador.png");
   spriteGuardia = loadImage("assets/guardia.png");
   fondo = loadImage("assets/fondo.png");
+  fondoNoJuego = loadImage("assets/fondo2.png");
+  fondoVictoria = loadImage("assets/victoria.png");
+  fondoDerrota = loadImage("assets/derrota.png");
 }
 
 function setup() {
@@ -15,13 +18,9 @@ function setup() {
 }
 
 function draw() {
-  juego.draw();
+  juego.pantallas();
 }
 
 function mousePressed() {
   juego.mousePressed();
-}
-
-function keyPressed() {
-  juego.keyPressed();
 }
