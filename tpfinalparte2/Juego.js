@@ -1,15 +1,41 @@
 class Juego {  
   constructor() {
+    this.pantalla = "instrucciones";
+    this.instrucciones = new Instrucciones();
+    this.creditos = new Creditos();
+    this.reiniciar();
+  }
+  reiniciar() {
     this.fase = [];
-    this.guardias = [];
     this.crearGuardias();
     this.crearJugador();
     this.contadorDeVidas = new ContadorVidas();
     this.contadorDeVueltas = new ContadorVueltas();
     this.dibujarBoton();
-    this.creditos = new Creditos();
     this.mostrarCreditos = false;
     this.dibujarBotonMenu();
+  }
+  draw() {
+    image(fondo, 0, 0, width, height);
+    if (this.pantalla == "instrucciones") {
+      this.instrucciones.dibujar();
+    } else if (this.pantalla == "juego") {
+      this.dibujar();
+    }
+  }
+  mousePressed() {
+    if (this.jugador.vida <= 0 || this.contadorDeVueltas.vueltas >= 5) {
+      if (mouseX > 300 && mouseX < 500 && mouseY > 250 && mouseY < 300) {
+        this.reiniciar();
+      } else if (mouseX > 300 && mouseX < 500 && mouseY > 310 && mouseY < 360) {
+        this.mostrarCreditos = true;
+      }
+    }
+  }
+  keyPressed() {
+    if (this.pantalla == "instrucciones" && keyCode == ENTER) {
+      this.pantalla = "juego";
+    }
   }
   dibujar() {
     if (this.mostrarCreditos == true) {
@@ -121,4 +147,5 @@ class Juego {
     this.dibujarBoton();
   }
   dibujarBotonMenu() {
+  }
 }
